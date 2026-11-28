@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #ffeef6 0%, #f3e8ff 50%, #e0f2fe 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.9);
       --amber-accent: #ff7eb6;
       --chris-accent: #7c83fd;
       --text-main: #4a3b52;
@@ -29,46 +29,79 @@
     }
 
     .container {
+      position: relative;
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       border-radius: 32px;
-      padding: 32px 26px;
+      padding: 34px 26px 28px;
       box-shadow: 0 18px 45px rgba(149, 117, 175, 0.18);
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.95);
       text-align: center;
+    }
+
+    /* Subtle Hidden Config Gear */
+    .config-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(246, 241, 250, 0.7);
+      color: #a998b5;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transition: all 0.2s ease;
+    }
+
+    .config-btn:hover {
+      opacity: 1;
+      background: #f3e8ff;
+      color: var(--text-main);
+      transform: rotate(35deg);
     }
 
     .badge {
       display: inline-block;
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       margin-bottom: 12px;
       background: #fff0f7;
       color: #d65a96;
+      transition: 0.3s;
+    }
+
+    .badge.chris {
+      background: #eceeff;
+      color: #4f56d6;
     }
 
     h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 2rem;
+      font-size: 2.05rem;
       margin-bottom: 6px;
     }
 
     .subtitle {
       color: var(--text-soft);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
     }
 
     .photo-wrapper {
-      position: relative;
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 14px;
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 24px;
     }
 
     .photo-ring {
@@ -77,13 +110,13 @@
       border-radius: 50%;
       padding: 6px;
       background: linear-gradient(135deg, #ff9a9e, #fecfef);
-      box-shadow: 0 10px 25px rgba(255, 126, 182, 0.35);
+      box-shadow: 0 12px 28px rgba(255, 126, 182, 0.35);
       transition: all 0.35s ease;
     }
 
     .photo-ring.chris {
-      background: linear-gradient(135deg, #7c83fd, #96baoff);
-      box-shadow: 0 10px 25px rgba(124, 131, 253, 0.35);
+      background: linear-gradient(135deg, #7c83fd, #96baff);
+      box-shadow: 0 12px 28px rgba(124, 131, 253, 0.35);
     }
 
     .photo-ring img {
@@ -93,57 +126,6 @@
       border-radius: 50%;
       background: #fff;
       display: block;
-    }
-
-    .upload-btn {
-      background: #ffffff;
-      border: 1.5px solid #e6d8f0;
-      color: var(--text-soft);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      margin-bottom: 18px;
-      transition: 0.2s;
-    }
-
-    .upload-btn:hover {
-      background: #fdf4ff;
-      color: var(--text-main);
-    }
-
-    .toggle-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .person-btn {
-      flex: 1;
-      padding: 10px;
-      border-radius: 16px;
-      border: 2px solid transparent;
-      background: #f6f1fa;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      color: var(--text-soft);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .person-btn.active-amber {
-      background: #ffe3f0;
-      border-color: var(--amber-accent);
-      color: #c93b7b;
-    }
-
-    .person-btn.active-chris {
-      background: #e6e8ff;
-      border-color: var(--chris-accent);
-      color: #464ec9;
     }
 
     .log-box {
@@ -169,7 +151,7 @@
     }
 
     .save-btn {
-      padding: 13px 18px;
+      padding: 13px 20px;
       border: none;
       border-radius: 16px;
       background: linear-gradient(135deg, #ff7eb6, #a855f7);
@@ -181,8 +163,68 @@
       transition: transform 0.15s;
     }
 
+    .save-btn.chris {
+      background: linear-gradient(135deg, #7c83fd, #6366f1);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+    }
+
     .save-btn:hover { transform: translateY(-2px); }
-    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Hidden Config Panel */
+    .config-panel {
+      display: none;
+      background: #faf6fe;
+      border: 1.5px solid #e6d8f2;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .config-panel.open {
+      display: block;
+    }
+
+    .config-panel h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .config-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d2f0;
+      background: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: #f3e8ff;
+    }
+
+    .mini-btn.active {
+      border-color: #a855f7;
+      background: #f3e8ff;
+    }
 
     .history-section {
       text-align: left;
@@ -232,31 +274,50 @@
     .status {
       font-size: 0.82rem;
       color: var(--text-soft);
-      margin-top: 10px;
+      margin-top: 12px;
       min-height: 18px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <button class="config-btn" onclick="toggleConfig()" title="Settings">⚙️</button>
+
+    <!-- Hidden Config Panel -->
+    <div class="config-panel" id="configPanel">
+      <h3>
+        <span>⚙️ Hidden Settings</span>
+        <span style="font-size:0.75rem; color:var(--text-soft); cursor:pointer;" onclick="toggleConfig()">Close ✕</span>
+      </h3>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--text-soft); margin-bottom:6px;">Photos</div>
+      <div class="config-row">
+        <button class="mini-btn" onclick="triggerPhotoUpload('Amber')">📸 Amber's Photo</button>
+        <button class="mini-btn" onclick="triggerPhotoUpload('Chris')">📸 Chris's Photo</button>
+      </div>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--text-soft); margin-bottom:6px;">Manual Turn Override</div>
+      <div class="config-row" style="margin-bottom:0;">
+        <button class="mini-btn" id="overrideAmber" onclick="setActivePicker('Amber')">Set Amber</button>
+        <button class="mini-btn" id="overrideChris" onclick="setActivePicker('Chris')">Set Chris</button>
+      </div>
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" hidden />
+
     <div class="badge" id="turnBadge">🍿 TONIGHT'S PICKER</div>
     <h1 id="headline">It's Amber's Night!</h1>
-    <p class="subtitle">Synced directly with your Google Doc ✨</p>
+    <p class="subtitle" id="subLabel">Synced with your Movie Night Google Doc ✨</p>
 
     <div class="photo-wrapper">
       <div class="photo-ring" id="photoRing">
         <img id="pickerPhoto" alt="Tonight's Picker" />
       </div>
-    </div>
-
-    <input type="file" id="photoInput" accept="image/*" hidden />
-    <button class="upload-btn" onclick="document.getElementById('photoInput').click()">
-      📸 Change <span id="uploadName">Amber</span>'s Photo
-    </button>
-
-    <div class="toggle-row">
-      <button class="person-btn active-amber" id="btnAmber" onclick="selectPerson('Amber')">💖 Amber</button>
-      <button class="person-btn" id="btnChris" onclick="selectPerson('Chris')">🎬 Chris</button>
     </div>
 
     <form class="log-box" onsubmit="logMovie(event)">
@@ -276,38 +337,45 @@
   </div>
 
   <script>
-    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
-    const SCRIPT_URL = https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN;
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 
-    // 2. OPTIONAL: Replace these with relative file paths (e.g., "./amber.jpg")
-    // if you upload photos into your website folder.
+    // Optional: Replace with "./amber.jpg" and "./chris.jpg" if hosted together
     const DEFAULT_PHOTOS = {
       Amber: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f0'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🌸</text></svg>",
       Chris: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e6e8ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🍿</text></svg>"
     };
 
     let currentPicker = "Amber";
+    let photoTargetPerson = "Amber";
+
+    function toggleConfig() {
+      document.getElementById("configPanel").classList.toggle("open");
+    }
 
     function getPhoto(person) {
       return localStorage.getItem("movie_photo_" + person) || DEFAULT_PHOTOS[person];
     }
 
-    function selectPerson(person) {
+    function setActivePicker(person) {
       currentPicker = person;
       document.getElementById("headline").textContent = `It's ${person}'s Night!`;
-      document.getElementById("uploadName").textContent = person;
       document.getElementById("pickerPhoto").src = getPhoto(person);
 
-      const ring = document.getElementById("photoRing");
-      ring.className = person === "Chris" ? "photo-ring chris" : "photo-ring";
+      const isChris = person === "Chris";
+      document.getElementById("photoRing").className = isChris ? "photo-ring chris" : "photo-ring";
+      document.getElementById("turnBadge").className = isChris ? "badge chris" : "badge";
+      document.getElementById("saveBtn").className = isChris ? "save-btn chris" : "save-btn";
 
-      document.getElementById("btnAmber").className =
-        person === "Amber" ? "person-btn active-amber" : "person-btn";
-      document.getElementById("btnChris").className =
-        person === "Chris" ? "person-btn active-chris" : "person-btn";
+      document.getElementById("overrideAmber").className = !isChris ? "mini-btn active" : "mini-btn";
+      document.getElementById("overrideChris").className = isChris ? "mini-btn active" : "mini-btn";
     }
 
-    // Handle photo upload & save to browser storage
+    function triggerPhotoUpload(person) {
+      photoTargetPerson = person;
+      document.getElementById("photoInput").click();
+    }
+
     document.getElementById("photoInput").addEventListener("change", function (e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -315,7 +383,6 @@
       reader.onload = function (event) {
         const img = new Image();
         img.onload = function () {
-          // Resize neatly so it fits cleanly in localStorage
           const canvas = document.createElement("canvas");
           const size = 360;
           canvas.width = size;
@@ -326,8 +393,12 @@
           const sy = (img.height - minSide) / 2;
           ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
           const compressed = canvas.toDataURL("image/jpeg", 0.85);
-          localStorage.setItem("movie_photo_" + currentPicker, compressed);
-          document.getElementById("pickerPhoto").src = compressed;
+          localStorage.setItem("movie_photo_" + photoTargetPerson, compressed);
+
+          if (currentPicker === photoTargetPerson) {
+            document.getElementById("pickerPhoto").src = compressed;
+          }
+          document.getElementById("statusText").textContent = `Updated ${photoTargetPerson}'s photo ✓`;
         };
         img.src = event.target.result;
       };
@@ -354,16 +425,17 @@
     }
 
     async function loadFromDoc() {
-      selectPerson("Amber");
-      if (SCRIPT_URL === https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN) {
+      setActivePicker("Amber");
+      if (SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE") {
         document.getElementById("statusText").textContent =
           "Add your Apps Script URL in the code to sync with your Google Doc!";
         return;
       }
       try {
-        const res = await fetch(SCRIPT_URL);
+        // Cache-busting timestamp ensures we always get the newest entry
+        const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`);
         const data = await res.json();
-        selectPerson(data.nextPicker);
+        setActivePicker(data.nextPicker);
         renderHistory(data.history);
         document.getElementById("statusText").textContent = "Synced with Google Doc ✓";
       } catch (err) {
@@ -381,22 +453,32 @@
       btn.disabled = true;
       document.getElementById("statusText").textContent = "Saving to Google Doc...";
 
-      if (SCRIPT_URL === https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN) {
-        alert(https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN);
+      if (SCRIPT_URL === "PASTE_YOUR_WEB_APP_URL_HERE") {
+        alert("Paste your Google Apps Script Web App URL into SCRIPT_URL first!");
         btn.disabled = false;
         return;
       }
 
       try {
+        // URLSearchParams avoids CORS preflight blocking on Google Apps Script
+        const formData = new URLSearchParams();
+        formData.append("picker", currentPicker);
+        formData.append("movie", movie);
+
         await fetch(SCRIPT_URL, {
           method: "POST",
-          body: JSON.stringify({ picker: currentPicker, movie: movie })
+          mode: "no-cors",
+          body: formData
         });
+
         input.value = "";
-        await loadFromDoc();
+        // Wait 1.2s so Google Doc finishes writing before reloading the new state
+        setTimeout(async () => {
+          await loadFromDoc();
+          btn.disabled = false;
+        }, 1200);
       } catch (err) {
         document.getElementById("statusText").textContent = "Error saving movie.";
-      } finally {
         btn.disabled = false;
       }
     }
