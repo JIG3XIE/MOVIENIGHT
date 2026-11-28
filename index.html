@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Night ✨ Amber & Chris</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ffeef6 0%, #f3e8ff 50%, #e0f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --amber-accent: #ff7eb6;
+      --chris-accent: #7c83fd;
+      --text-main: #4a3b52;
+      --text-soft: #7e6d87;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      color: var(--text-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 32px 26px;
+      box-shadow: 0 18px 45px rgba(149, 117, 175, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      background: #fff0f7;
+      color: #d65a96;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 14px;
+    }
+
+    .photo-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      box-shadow: 0 10px 25px rgba(255, 126, 182, 0.35);
+      transition: all 0.35s ease;
+    }
+
+    .photo-ring.chris {
+      background: linear-gradient(135deg, #7c83fd, #96baoff);
+      box-shadow: 0 10px 25px rgba(124, 131, 253, 0.35);
+    }
+
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+    }
+
+    .upload-btn {
+      background: #ffffff;
+      border: 1.5px solid #e6d8f0;
+      color: var(--text-soft);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .upload-btn:hover {
+      background: #fdf4ff;
+      color: var(--text-main);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .person-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: #f6f1fa;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .person-btn.active-amber {
+      background: #ffe3f0;
+      border-color: var(--amber-accent);
+      color: #c93b7b;
+    }
+
+    .person-btn.active-chris {
+      background: #e6e8ff;
+      border-color: var(--chris-accent);
+      color: #464ec9;
+    }
+
+    .log-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2px solid #eadcf5;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      color: var(--text-main);
+    }
+
+    input[type="text"]:focus {
+      border-color: #c084fc;
+    }
+
+    .save-btn {
+      padding: 13px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff7eb6, #a855f7);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(168, 85, 247, 0.28);
+      transition: transform 0.15s;
+    }
+
+    .save-btn:hover { transform: translateY(-2px); }
+    .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .history-section {
+      text-align: left;
+      border-top: 2px dashed #eadcf5;
+      padding-top: 18px;
+    }
+
+    .history-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-list {
+      list-style: none;
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill.Amber { background: #ffe3f0; color: #c93b7b; }
+    .pill.Chris { background: #e6e8ff; color: #464ec9; }
+
+    .status {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge" id="turnBadge">🍿 TONIGHT'S PICKER</div>
+    <h1 id="headline">It's Amber's Night!</h1>
+    <p class="subtitle">Synced directly with your Google Doc ✨</p>
+
+    <div class="photo-wrapper">
+      <div class="photo-ring" id="photoRing">
+        <img id="pickerPhoto" alt="Tonight's Picker" />
+      </div>
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" hidden />
+    <button class="upload-btn" onclick="document.getElementById('photoInput').click()">
+      📸 Change <span id="uploadName">Amber</span>'s Photo
+    </button>
+
+    <div class="toggle-row">
+      <button class="person-btn active-amber" id="btnAmber" onclick="selectPerson('Amber')">💖 Amber</button>
+      <button class="person-btn" id="btnChris" onclick="selectPerson('Chris')">🎬 Chris</button>
+    </div>
+
+    <form class="log-box" onsubmit="logMovie(event)">
+      <input type="text" id="movieInput" placeholder="What are we watching tonight?" required />
+      <button type="submit" class="save-btn" id="saveBtn">Log</button>
+    </form>
+
+    <div class="history-section">
+      <div class="history-title">
+        <span>🎞️ Recent Movie Nights</span>
+        <span style="font-size: 0.8rem; color: var(--text-soft);" id="countLabel"></span>
+      </div>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+
+    <div class="status" id="statusText">Loading from Google Doc...</div>
+  </div>
+
+  <script>
+    // 1. PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SCRIPT_URL = https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN;
+
+    // 2. OPTIONAL: Replace these with relative file paths (e.g., "./amber.jpg")
+    // if you upload photos into your website folder.
+    const DEFAULT_PHOTOS = {
+      Amber: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f0'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🌸</text></svg>",
+      Chris: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e6e8ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🍿</text></svg>"
+    };
+
+    let currentPicker = "Amber";
+
+    function getPhoto(person) {
+      return localStorage.getItem("movie_photo_" + person) || DEFAULT_PHOTOS[person];
+    }
+
+    function selectPerson(person) {
+      currentPicker = person;
+      document.getElementById("headline").textContent = `It's ${person}'s Night!`;
+      document.getElementById("uploadName").textContent = person;
+      document.getElementById("pickerPhoto").src = getPhoto(person);
+
+      const ring = document.getElementById("photoRing");
+      ring.className = person === "Chris" ? "photo-ring chris" : "photo-ring";
+
+      document.getElementById("btnAmber").className =
+        person === "Amber" ? "person-btn active-amber" : "person-btn";
+      document.getElementById("btnChris").className =
+        person === "Chris" ? "person-btn active-chris" : "person-btn";
+    }
+
+    // Handle photo upload & save to browser storage
+    document.getElementById("photoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          // Resize neatly so it fits cleanly in localStorage
+          const canvas = document.createElement("canvas");
+          const size = 360;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const compressed = canvas.toDataURL("image/jpeg", 0.85);
+          localStorage.setItem("movie_photo_" + currentPicker, compressed);
+          document.getElementById("pickerPhoto").src = compressed;
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function renderHistory(history) {
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+      document.getElementById("countLabel").textContent = `${history.length} logged`;
+
+      history.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "history-item";
+        li.innerHTML = `
+          <div>
+            <strong>${item.movie || "Movie Night"}</strong>
+            <div style="font-size:0.75rem; color:#8f7e99;">${item.date}</div>
+          </div>
+          <span class="pill ${item.picker}">${item.picker}</span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    async function loadFromDoc() {
+      selectPerson("Amber");
+      if (SCRIPT_URL === https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN) {
+        document.getElementById("statusText").textContent =
+          "Add your Apps Script URL in the code to sync with your Google Doc!";
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        selectPerson(data.nextPicker);
+        renderHistory(data.history);
+        document.getElementById("statusText").textContent = "Synced with Google Doc ✓";
+      } catch (err) {
+        document.getElementById("statusText").textContent = "Could not reach Google Doc.";
+      }
+    }
+
+    async function logMovie(e) {
+      e.preventDefault();
+      const input = document.getElementById("movieInput");
+      const movie = input.value.trim();
+      if (!movie) return;
+
+      const btn = document.getElementById("saveBtn");
+      btn.disabled = true;
+      document.getElementById("statusText").textContent = "Saving to Google Doc...";
+
+      if (SCRIPT_URL === https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN) {
+        alert(https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQuDjefwIT-pyZJhe0Jaoy6ab3AYeqFR4WbsHuazdpeZDtym7rUMfhSy2UVQEBayefy0hsHUjTXdGBlf8f7l-L8qdwmuvaknZRbAmVrbPw4_UNTd4c6TI0nKAvEbhYmaDFyCri7Wqt-dT5kiduVwAJ4aRWU7pySSwxjenxBB6EzTN9IM1UDBe8xoE1SfmVQF0zhjyHu3k7EUjwRzI1qBhtW4HXcgrLb2gfTkcxiOz8x80fiSBOwqcKYrRsi_x5VGoOfCCiqoeQmdMmWj3aiXWeSwPa8ng&lib=Mncsp29B2x-7fiGEXPhOaY2N3HHdd7HYN);
+        btn.disabled = false;
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ picker: currentPicker, movie: movie })
+        });
+        input.value = "";
+        await loadFromDoc();
+      } catch (err) {
+        document.getElementById("statusText").textContent = "Error saving movie.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    loadFromDoc();
+  </script>
+</body>
+</html>
