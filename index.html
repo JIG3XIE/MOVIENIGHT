@@ -302,18 +302,18 @@
     <input type="file" id="photoInput" accept="image/*" hidden />
 
     <div class="badge" id="turnBadge">🍿 TONIGHT'S PICKER</div>
-    <h1 id="headline">It's Amber's Night!</h1>
+    <h1 id="headline">It's Chris's Night!</h1>
     <p class="subtitle">Synced with your Movie Night Google Doc ✨</p>
 
     <div class="photo-wrapper">
-      <div class="photo-ring" id="photoRing">
+      <div class="photo-ring chris" id="photoRing">
         <img id="pickerPhoto" alt="Tonight's Picker" />
       </div>
     </div>
 
     <form class="log-box" onsubmit="logMovie(event)">
       <input type="text" id="movieInput" placeholder="What are we watching tonight?" required />
-      <button type="submit" class="save-btn" id="saveBtn">Log</button>
+      <button type="submit" class="save-btn chris" id="saveBtn">Log</button>
     </form>
 
     <div class="history-section">
@@ -328,14 +328,14 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUugdYsK5U4yNWBtFNny3VtwVLqkRhWPNl87i7nFSwtgIDPdpN-Hsq-07HLuDJhK7I/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_cWSvQNoCnZ23LBfgCM2TFV34A4b1GpIhGvhkdVPKc8S-0poZ0j4iQEa-_muOch4/exec";
 
     const syncedPhotos = {
       Amber: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f0'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🌸</text></svg>",
       Chris: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e6e8ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🍿</text></svg>"
     };
 
-    let currentPicker = "Amber";
+    let currentPicker = "Chris";
     let photoTargetPerson = "Amber";
 
     function toggleConfig() {
@@ -387,7 +387,6 @@
           document.getElementById("statusText").textContent = `Saving ${photoTargetPerson}'s photo for everyone...`;
 
           try {
-            // text/plain avoids CORS preflight while sending full JSON payload
             await fetch(SCRIPT_URL, {
               method: "POST",
               mode: "no-cors",
