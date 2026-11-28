@@ -41,7 +41,6 @@
       text-align: center;
     }
 
-    /* Subtle Hidden Config Gear */
     .config-btn {
       position: absolute;
       top: 18px;
@@ -171,7 +170,6 @@
     .save-btn:hover { transform: translateY(-2px); }
     .save-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-    /* Hidden Config Panel */
     .config-panel {
       display: none;
       background: #faf6fe;
@@ -217,14 +215,8 @@
       transition: 0.15s;
     }
 
-    .mini-btn:hover {
-      background: #f3e8ff;
-    }
-
-    .mini-btn.active {
-      border-color: #a855f7;
-      background: #f3e8ff;
-    }
+    .mini-btn:hover { background: #f3e8ff; }
+    .mini-btn.active { border-color: #a855f7; background: #f3e8ff; }
 
     .history-section {
       text-align: left;
@@ -288,14 +280,13 @@
   <div class="container">
     <button class="config-btn" onclick="toggleConfig()" title="Settings">⚙️</button>
 
-    <!-- Hidden Config Panel -->
     <div class="config-panel" id="configPanel">
       <h3>
         <span>⚙️ Hidden Settings</span>
         <span style="font-size:0.75rem; color:var(--text-soft); cursor:pointer;" onclick="toggleConfig()">Close ✕</span>
       </h3>
 
-      <div style="font-size:0.78rem; font-weight:700; color:var(--text-soft); margin-bottom:6px;">Photos</div>
+      <div style="font-size:0.78rem; font-weight:700; color:var(--text-soft); margin-bottom:6px;">Change Photos (Updates for Everyone)</div>
       <div class="config-row">
         <button class="mini-btn" onclick="triggerPhotoUpload('Amber')">📸 Amber's Photo</button>
         <button class="mini-btn" onclick="triggerPhotoUpload('Chris')">📸 Chris's Photo</button>
@@ -312,7 +303,7 @@
 
     <div class="badge" id="turnBadge">🍿 TONIGHT'S PICKER</div>
     <h1 id="headline">It's Amber's Night!</h1>
-    <p class="subtitle" id="subLabel">Synced with your Movie Night Google Doc ✨</p>
+    <p class="subtitle">Synced with your Movie Night Google Doc ✨</p>
 
     <div class="photo-wrapper">
       <div class="photo-ring" id="photoRing">
@@ -339,8 +330,7 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUugdYsK5U4yNWBtFNny3VtwVLqkRhWPNl87i7nFSwtgIDPdpN-Hsq-07HLuDJhK7I/exec";
 
-    // Optional: Replace with "./amber.jpg" and "./chris.jpg" if hosted together in your repo
-    const DEFAULT_PHOTOS = {
+    const syncedPhotos = {
       Amber: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23ffe3f0'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🌸</text></svg>",
       Chris: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' fill='%23e6e8ff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-size='85'>🍿</text></svg>"
     };
@@ -352,14 +342,10 @@
       document.getElementById("configPanel").classList.toggle("open");
     }
 
-    function getPhoto(person) {
-      return localStorage.getItem("movie_photo_" + person) || DEFAULT_PHOTOS[person];
-    }
-
     function setActivePicker(person) {
       currentPicker = person;
       document.getElementById("headline").textContent = `It's ${person}'s Night!`;
-      document.getElementById("pickerPhoto").src = getPhoto(person);
+      document.getElementById("pickerPhoto").src = syncedPhotos[person];
 
       const isChris = person === "Chris";
       document.getElementById("photoRing").className = isChris ? "photo-ring chris" : "photo-ring";
@@ -381,9 +367,9 @@
       const reader = new FileReader();
       reader.onload = function (event) {
         const img = new Image();
-        img.onload = function () {
+        img.onload = async function () {
           const canvas = document.createElement("canvas");
-          const size = 360;
+          const size = 240;
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext("2d");
@@ -391,13 +377,34 @@
           const sx = (img.width - minSide) / 2;
           const sy = (img.height - minSide) / 2;
           ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          const compressed = canvas.toDataURL("image/jpeg", 0.85);
-          localStorage.setItem("movie_photo_" + photoTargetPerson, compressed);
+          const compressed = canvas.toDataURL("image/jpeg", 0.8);
 
+          syncedPhotos[photoTargetPerson] = compressed;
           if (currentPicker === photoTargetPerson) {
             document.getElementById("pickerPhoto").src = compressed;
           }
-          document.getElementById("statusText").textContent = `Updated ${photoTargetPerson}'s photo ✓`;
+
+          document.getElementById("statusText").textContent = `Saving ${photoTargetPerson}'s photo for everyone...`;
+
+          try {
+            // text/plain avoids CORS preflight while sending full JSON payload
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify({
+                action: "photo",
+                person: photoTargetPerson,
+                photoData: compressed
+              })
+            });
+
+            setTimeout(() => {
+              document.getElementById("statusText").textContent = `${photoTargetPerson}'s photo updated for everyone ✓`;
+            }, 1200);
+          } catch (err) {
+            document.getElementById("statusText").textContent = "Error saving photo.";
+          }
         };
         img.src = event.target.result;
       };
@@ -424,10 +431,12 @@
     }
 
     async function loadFromDoc() {
-      setActivePicker("Amber");
+      setActivePicker(currentPicker);
       try {
         const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`);
         const data = await res.json();
+        if (data.photos && data.photos.Amber) syncedPhotos.Amber = data.photos.Amber;
+        if (data.photos && data.photos.Chris) syncedPhotos.Chris = data.photos.Chris;
         setActivePicker(data.nextPicker);
         renderHistory(data.history);
         document.getElementById("statusText").textContent = "Synced with Google Doc ✓";
@@ -447,14 +456,15 @@
       document.getElementById("statusText").textContent = "Saving to Google Doc...";
 
       try {
-        const formData = new URLSearchParams();
-        formData.append("picker", currentPicker);
-        formData.append("movie", movie);
-
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          body: formData
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "log",
+            picker: currentPicker,
+            movie: movie
+          })
         });
 
         input.value = "";
